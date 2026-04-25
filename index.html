@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWaste Solutions | Professional Waste Management Services</title>
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #4caf50;
+            --secondary: #ff6f00;
+            --secondary-light: #ffa040;
+            --dark: #1a1a2e;
+            --dark-light: #2d2d44;
+            --gray: #6b7280;
+            --gray-light: #f3f4f6;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46,125,50,0.4);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,111,0,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+
+        .header.scrolled {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 10px 0;
+        }
+
+        .header.scrolled .nav-link {
+            color: var(--dark);
+        }
+
+        .header.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .header.scrolled .logo span {
+            color: var(--secondary);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-link {
+            color: var(--white);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            padding: 10px 24px;
+            background: var(--secondary);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-cta:hover {
+            background: var(--secondary-light);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .header.scrolled .hamburger span {
+            background: var(--dark);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(27,94,32,0.92) 0%, rgba(46,125,50,0.88) 50%, rgba(27,94,32,0.95) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800"><rect fill="%231b5e20" width="1440" height="800"/><circle cx="200" cy="300" r="150" fill="%23ffffff08"/><circle cx="1200" cy="500" r="200" fill="%23ffffff05"/><circle cx="700" cy="100" r="100" fill="%23ffffff08"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(76,175,80,0.3) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 35px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--white);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            opacity: 0.1;
+        }
+
+        .floating-shapes .shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-shapes .shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            right: 10%;
+            top: 15%;
+            animation-delay: 0s;
+        }
+
+        .floating-shapes .shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.03);
+            right: 25%;
+            bottom: 20%;
+            animation-delay: 2s;
+        }
+
+        .floating-shapes .shape:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.04);
+            right: 5%;
+            bottom: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services {
+            background: var(--gray-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-box {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-box::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .about-image-box::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            bottom: -30px;
+            left: -30px;
+        }
+
+        .about-image-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .about-image-content .big-number {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .about-image-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            z-index: 3;
+        }
+
+        .about-badge h4 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .about-badge p {
+            font-size: 0.85rem;
+        }
+
+        .about-content h2 {
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-content .lead {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .about-feature {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .about-feature-icon {
+            min-width: 50px;
+            height: 50px;
+            background: rgba(46,125,50,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .about-feature h4 {
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+        }
+
+        .about-feature p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== PROCESS SECTION ===== */
+        .process {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .process .section-header h2 {
+            color: var(--white);
+        }
+
+        .process .section-header p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .process .section-header h2::after {
+            background: var(--secondary);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+
+        .process-card {
+            text-align: center;
+            padding: 40px 25px;
+            position: relative;
+        }
+
+        .process-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .process-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .process-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+        }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 45px 35px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured .pricing-badge {
+            display: block;
+        }
+
+        .pricing-badge {
+            display: none;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: var(--white);
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .pricing-card .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            margin: 30px 0;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .check {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--gray-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-author h4 {
+            font-size: 1rem;
+        }
+
+        .testimonial-author p {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info > p {
+            color: var(--gray);
+            margin-bottom: 35px;
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: rgba(46,125,50,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .contact-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+
+        .contact-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--gray-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 35px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            padding: 80px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-about .logo {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-about p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--primary-light);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius);
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 50px;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--gray-light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: #e5e7eb;
+        }
+
+        .modal h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .modal .last-updated {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .modal h3 {
+            font-size: 1.3rem;
+            margin: 25px 0 12px;
+            color: var(--dark);
+        }
+
+        .modal p, .modal li {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .modal ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .modal ul li {
+            list-style: disc;
+            margin-bottom: 8px;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46,125,50,0.4);
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .about-grid {
+                gap: 40px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-5px);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                justify-content: center;
+                gap: 25px;
+                padding: 40px;
+                transition: var(--transition);
+                box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu .nav-link {
+                color: var(--white);
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                padding-top: 100px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 25px;
+            }
+
+            .stat-item h3 {
+                font-size: 1.6rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .about-image-box {
+                height: 300px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+
+            .modal {
+                padding: 30px;
+            }
+
+            .modal h2 {
+                font-size: 1.5rem;
+                padding-right: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-badge {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin-top: 15px;
+                display: inline-block;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#hero" class="logo">
+                    <div class="logo-icon">♻️</div>
+                    Eco<span>Waste</span>
+                </a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link" onclick="closeMenu()">Home</a></li>
+                    <li><a href="#services" class="nav-link" onclick="closeMenu()">Services</a></li>
+                    <li><a href="#about" class="nav-link" onclick="closeMenu()">About</a></li>
+                    <li><a href="#pricing" class="nav-link" onclick="closeMenu()">Pricing</a></li>
+                    <li><a href="#testimonials" class="nav-link" onclick="closeMenu()">Reviews</a></li>
+                    <li><a href="#contact" class="nav-link" onclick="closeMenu()">Contact</a></li>
+                    <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Get Quote</a></li>
+                </ul>
+                <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🌍 Leading Sustainable Waste Solutions</div>
+                <h1>Smart <span class="highlight">Waste Management</span> for a Cleaner Tomorrow</h1>
+                <p>We provide comprehensive, eco-friendly waste collection, recycling, and disposal services for residential, commercial, and industrial clients.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-secondary">Get Free Quote</a>
+                    <a href="#services" class="btn btn-outline">Our Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>15K+</h3>
+                        <p>Clients Served</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p>Recycling Rate</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Service Areas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive waste management solutions tailored to meet the needs of every client, big or small.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Residential Collection</h3>
+                    <p>Reliable weekly and bi-weekly waste pickup services for homes and residential communities with flexible scheduling options.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Commercial Waste</h3>
+                    <p>Customized waste management programs for businesses, offices, restaurants, and retail establishments of all sizes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">♻️</div>
+                    <h3>Recycling Programs</h3>
+                    <p>Advanced sorting and recycling services to maximize resource recovery and minimize landfill impact for a greener planet.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Construction Debris</h3>
+                    <p>Efficient removal and processing of construction and demolition waste with roll-off container options available.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚠️</div>
+                    <h3>Hazardous Waste</h3>
+                    <p>Safe handling, transport, and disposal of hazardous materials in full compliance with environmental regulations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>Bulk Waste Removal</h3>
+                    <p>On-demand pickup service for large items, appliances, furniture, and other bulky waste that doesn't fit regular bins.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="about-image-box">
+                        <div class="about-image-content">
+                            <div class="big-number">20+</div>
+                            <p>Years of Excellence in<br>Waste Management</p>
+                        </div>
+                    </div>
+                    <div class="about-badge">
+                        <h4>ISO 14001</h4>
+                        <p>Certified Company</p>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h2>Committed to Building a Sustainable Future</h2>
+                    <p class="lead">Since 2004, EcoWaste Solutions has been at the forefront of innovative waste management. We combine cutting-edge technology with environmental responsibility to deliver services that make a real difference.</p>
+                    <p class="lead">Our mission is simple: to create a cleaner, healthier planet by transforming the way waste is collected, processed, and repurposed. We believe every piece of waste is an opportunity for positive change.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🌱</div>
+                            <div>
+                                <h4>Eco-Friendly Practices</h4>
+                                <p>We use green fleet vehicles and sustainable processing methods to reduce our carbon footprint.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🔬</div>
+                            <div>
+                                <h4>Advanced Technology</h4>
+                                <p>GPS-tracked vehicles, smart bins, and AI-powered sorting for maximum efficiency.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">👥</div>
+                            <div>
+                                <h4>Expert Team</h4>
+                                <p>Over 500 trained professionals dedicated to providing exceptional service every day.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Getting started with our waste management services is quick and easy. Here's our simple process.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">1</div>
+                    <h3>Request a Quote</h3>
+                    <p>Fill out our online form or call us. We'll assess your needs and provide a customized, competitive quote within 24 hours.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">2</div>
+                    <h3>Choose Your Plan</h3>
+                    <p>Select from our flexible service plans or let us create a custom solution that perfectly fits your waste management requirements.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">3</div>
+                    <h3>We Collect & Process</h3>
+                    <p>Our team arrives on schedule to collect your waste. We sort, recycle, and responsibly dispose of all materials collected.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">4</div>
+                    <h3>Track & Report</h3>
+                    <p>Access real-time tracking and detailed monthly reports showing your waste diversion rates and environmental impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING SECTION ===== -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple Pricing</h2>
+                <p>Transparent pricing with no hidden fees. Choose the plan that works best for you.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Residential Basic</h3>
+                    <p style="color: var(--gray);">Perfect for single-family homes</p>
+                    <div class="price">₦52000<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> Weekly waste collection</li>
+                        <li><span class="check">✓</span> 64-gallon waste bin</li>
+                        <li><span class="check">✓</span> Bi-weekly recycling pickup</li>
+                        <li><span class="check">✓</span> Online account access</li>
+                        <li><span class="check">✓</span> Email support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3>Business Standard</h3>
+                    <p style="color: var(--gray);">Ideal for small to medium businesses</p>
+                    <div class="price">₦160000<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 3x weekly collection</li>
+                        <li><span class="check">✓</span> 2-yard dumpster included</li>
+                        <li><span class="check">✓</span> Full recycling program</li>
+                        <li><span class="check">✓</span> Monthly waste reports</li>
+                        <li><span class="check">✓</span> Priority phone support</li>
+                        <li><span class="check">✓</span> Waste audit consultation</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p style="color: var(--gray);">For large organizations & facilities</p>
+                    <div class="price">Custom</div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> Daily collection available</li>
+                        <li><span class="check">✓</span> Multiple container sizes</li>
+                        <li><span class="check">✓</span> Hazardous waste handling</li>
+                        <li><span class="check">✓</span> Dedicated account manager</li>
+                        <li><span class="check">✓</span> Real-time GPS tracking</li>
+                        <li><span class="check">✓</span> Custom sustainability reports</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Don't just take our word for it — hear from some of our satisfied customers.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"EcoWaste transformed our office waste management. Their recycling program helped us achieve our sustainability goals and reduced our disposal costs by 35%."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JM</div>
+                        <div>
+                            <h4>Jennifer Martinez</h4>
+                            <p>Operations Director, TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Reliable, professional, and always on time. We've been using their residential service for 3 years and couldn't be happier. The online tracking is a great bonus."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RP</div>
+                        <div>
+                            <h4>Robert Patterson</h4>
+                            <p>Homeowner, Oakville</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"As a restaurant owner, proper waste disposal is critical. EcoWaste provides excellent service with composting options that align perfectly with our green initiatives."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SL</div>
+                        <div>
+                            <h4>Sarah Lee</h4>
+                            <p>Owner, Green Leaf Bistro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Ready to upgrade your waste management? Contact us today for a free consultation and quote.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Let's Start a Conversation</h3>
+                    <p>Whether you need residential pickup, commercial waste services, or a complete waste management overhaul, our team is ready to help you find the perfect solution.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📍</div>
+                            <div>
+                                <h4>Our Office</h4>
+                                <p>43 Palace Way Jalingo<br>Turaki A Jalingo</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📞</div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+2347030151024<br>Mon–Sat: 7AM – 7PM</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">✉️</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>siwtutech@gmail.com<br>quotes@ecowaste.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">🕐</div>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Monday – Friday: 7AM – 7PM<br>Saturday: 8AM – 4PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required placeholder="John">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+2347030151024">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service...</option>
+                                <option value="residential">Residential Collection</option>
+                                <option value="commercial">Commercial Waste</option>
+                                <option value="recycling">Recycling Program</option>
+                                <option value="construction">Construction Debris</option>
+                                <option value="hazardous">Hazardous Waste</option>
+                                <option value="bulk">Bulk Waste Removal</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required placeholder="Tell us about your waste management needs..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready for a Cleaner Future?</h2>
+            <p>Join thousands of satisfied customers who trust EcoWaste Solutions for their waste management needs. Get started today!</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-secondary">Get Free Quote</a>
+                <a href="tel:5551234567" class="btn btn-outline">Call +2347030151024</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#hero" class="logo">
+                        <div class="logo-icon">♻️</div>
+                        Eco<span>Waste</span>
+                    </a>
+                    <p>Leading the way in sustainable waste management solutions. We're committed to creating a cleaner, greener future for communities everywhere.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Our Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Residential Pickup</a></li>
+                        <li><a href="#services">Commercial Waste</a></li>
+                        <li><a href="#services">Recycling Programs</a></li>
+                        <li><a href="#services">Hazardous Waste</a></li>
+                        <li><a href="#services">Bulk Removal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li>📍 43 Palace Way</li>
+                        <li>Turaki A Jalingo</li>
+                        <li>📞 +2347030151024</li>
+                        <li>✉️ siwtutech@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EcoWaste. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" onclick="openModal('privacy')">Privacy Policy</a>
+                    <a href="#" onclick="openModal('terms')">Terms of Service</a>
+                    <a href="#" onclick="openModal('about-modal')">About Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== BACK TO TOP BUTTON ===== -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+
+    <!-- ===== PRIVACY POLICY MODAL ===== -->
+    <div class="modal-overlay" id="privacy">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('privacy')" aria-label="Close">✕</button>
+            <h2>Privacy Policy</h2>
+            <p class="last-updated">Last Updated: January 1, 2026</p>
+
+            <h3>1. Introduction</h3>
+            <p>EcoWaste Solutions ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our services, or interact with us in any way.</p>
+
+            <h3>2. Information We Collect</h3>
+            <p>We may collect information about you in a variety of ways, including:</p>
+            <ul>
+                <li><strong>Personal Data:</strong> Name, email address, phone number, mailing address, and billing information that you voluntarily provide when signing up for services or contacting us.</li>
+                <li><strong>Service Data:</strong> Information related to waste collection schedules, service preferences, account history, and service usage patterns.</li>
+                <li><strong>Automatically Collected Data:</strong> IP address, browser type, operating system, access times, pages viewed, and referring URL when you access our website.</li>
+                <li><strong>Cookies & Tracking:</strong> We use cookies, web beacons, and similar tracking technologies to enhance your browsing experience and analyze site traffic.</li>
+            </ul>
+
+            <h3>3. How We Use Your Information</h3>
+            <p>We use the information we collect for the following purposes:</p>
+            <ul>
+                <li>To provide, operate, and maintain our waste management services</li>
+                <li>To process transactions and send related information including confirmations and invoices</li>
+                <li>To communicate with you about services, promotions, updates, and customer support</li>
+                <li>To improve our website, services, and customer experience</li>
+                <li>To comply with legal obligations and enforce our terms of service</li>
+                <li>To detect and prevent fraud or other harmful activities</li>
+            </ul>
+
+            <h3>4. Information Sharing</h3>
+            <p>We do not sell, trade, or rent your personal information to third parties. We may share your data with:</p>
+            <ul>
+                <li>Service providers who assist in our operations (payment processors, logistics partners)</li>
+                <li>Government authorities when required by law or to protect our legal rights</li>
+                <li>Business partners with your explicit consent</li>
+            </ul>
+
+            <h3>5. Data Security</h3>
+            <p>We implement industry-standard security measures including SSL encryption, firewalls, secure server infrastructure, and regular security audits to protect your personal information. However, no method of electronic transmission or storage is 100% secure, and we cannot guarantee absolute security.</p>
+
+            <h3>6. Data Retention</h3>
+            <p>We retain your personal information for as long as your account is active or as needed to provide services. We may also retain and use your information to comply with legal obligations, resolve disputes, and enforce agreements.</p>
+
+            <h3>7. Your Rights</h3>
+            <p>Depending on your jurisdiction, you may have the right to:</p>
+            <ul>
+                <li>Access, correct, or delete your personal information</li>
+                <li>Object to or restrict the processing of your data</li>
+                <li>Request data portability</li>
+                <li>Withdraw consent at any time</li>
+                <li>Lodge a complaint with a supervisory authority</li>
+            </ul>
+
+            <h3>8. Children's Privacy</h3>
+            <p>Our services are not directed to individuals under the age of 18. We do not knowingly collect personal information from children. If we become aware that we have collected data from a child, we will take steps to delete it promptly.</p>
+
+            <h3>9. Changes to This Policy</h3>
+            <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last Updated" date. Your continued use of our services after any modifications constitutes acceptance of the updated policy.</p>
+
+            <h3>10. Contact Us</h3>
+            <p>If you have questions or concerns about this Privacy Policy, please contact us at:<br>
+            Email: privacy@ecowaste.com<br>
+            Phone: +2347030151024<br>
+            Address: 43 Palace Way Jalingo, Turaki A Jalingo</p>
+        </div>
+    </div>
+
+    <!-- ===== TERMS OF SERVICE MODAL ===== -->
+    <div class="modal-overlay" id="terms">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('terms')" aria-label="Close">✕</button>
+            <h2>Terms of Service</h2>
+            <p class="last-updated">Last Updated: January 1, 2026</p>
+
+            <h3>1. Acceptance of Terms</h3>
+            <p>By accessing or using EcoWaste Solutions' website, services, or any associated applications (collectively, the "Services"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to all of these Terms, you must not use our Services.</p>
+
+            <h3>2. Description of Services</h3>
+            <p>EcoWaste Solutions provides waste collection, recycling, disposal, and related environmental services for residential, commercial, and industrial clients. The specific services, schedules, and pricing will be outlined in your individual service agreement.</p>
+
+            <h3>3. Account Registration</h3>
+            <ul>
+                <li>You must provide accurate, current, and complete information during registration</li>
+                <li>You are responsible for maintaining the confidentiality of your account credentials</li>
+                <li>You must notify us immediately of any unauthorized use of your account</li>
+                <li>You must be at least 18 years old to create an account and use our Services</li>
+            </ul>
+
+            <h3>4. Service Terms & Obligations</h3>
+            <ul>
+                <li>Waste containers must be placed at the designated collection point by the scheduled time</li>
+                <li>Prohibited materials (as defined in your service agreement) must not be placed in waste containers</li>
+                <li>Containers must not exceed weight limits specified in your service plan</li>
+                <li>Access to collection points must be unobstructed for our collection vehicles and personnel</li>
+                <li>Customers are responsible for maintaining containers in a reasonably clean condition</li>
+            </ul>
+
+            <h3>5. Pricing & Payment</h3>
+            <ul>
+                <li>Prices are as stated in your service agreement and on our website</li>
+                <li>Payment is due within 30 days of invoice date unless otherwise specified</li>
+                <li>Late payments may incur a fee of 1.5% per month on the outstanding balance</li>
+                <li>We reserve the right to adjust pricing with 30 days' written notice</li>
+                <li>Service may be suspended for accounts more than 60 days overdue</li>
+            </ul>
+
+            <h3>6. Cancellation & Modification</h3>
+            <p>You may cancel or modify your service plan with 30 days' written notice. Early termination fees may apply for annual contracts cancelled before the end of the contract period. We may modify or discontinue services with reasonable notice due to regulatory changes, safety concerns, or operational requirements.</p>
+
+            <h3>7. Limitation of Liability</h3>
+            <p>To the maximum extent permitted by applicable law, EcoWaste Solutions shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our Services. Our total liability shall not exceed the amount paid by you for services in the 12 months preceding the claim.</p>
+
+            <h3>8. Indemnification</h3>
+            <p>You agree to indemnify and hold harmless EcoWaste Solutions, its officers, directors, employees, and agents from any claims, liabilities, damages, losses, and expenses arising from your violation of these Terms or your misuse of our Services.</p>
+
+            <h3>9. Force Majeure</h3>
+            <p>We shall not be liable for any failure or delay in performing our obligations where such failure or delay results from circumstances beyond our reasonable control, including but not limited to natural disasters, severe weather, pandemics, government actions, labor disputes, or equipment failure.</p>
+
+            <h3>10. Intellectual Property</h3>
+            <p>All content, logos, trademarks, and intellectual property on our website and materials are owned by EcoWaste Solutions. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
+
+            <h3>11. Governing Law</h3>
+            <p>These Terms shall be governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions. Any disputes shall be resolved in the courts of Sacramento County, California.</p>
+
+            <h3>12. Changes to Terms</h3>
+            <p>We reserve the right to modify these Terms at any time. Material changes will be communicated via email or through our website. Your continued use of our Services after changes take effect constitutes acceptance of the revised Terms.</p>
+
+            <h3>13. Contact Information</h3>
+            <p>For questions about these Terms, please contact:<br>
+            Email: legal@ecowaste.com<br>
+            Phone: +2347030151024<br>
+            Address: 43 Palace Way Jalingo, Turaki A Jalingo</p>
+        </div>
+    </div>
+
+    <!-- ===== ABOUT US MODAL ===== -->
+    <div class="modal-overlay" id="about-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('about-modal')" aria-label="Close">✕</button>
+            <h2>About EcoWaste Solutions</h2>
+            <p class="last-updated">Established 2004 · Sacramento, California</p>
+
+            <h3>Our Story</h3>
+            <p>EcoWaste Solutions was founded in 2004 by environmental engineer David Chen and sustainability advocate Maria Santos with a simple yet ambitious vision: to revolutionize the waste management industry by placing environmental responsibility at the core of every operation. What started as a small residential collection service in Sacramento has grown into one of the region's most trusted and innovative waste management companies.</p>
+
+            <h3>Our Mission</h3>
+            <p>To provide exceptional waste management services that protect the environment, serve our communities, and set the standard for sustainability in the waste industry. We believe that responsible waste management is not just a service — it's a commitment to future generations.</p>
+
+            <h3>Our Vision</h3>
+            <p>A world where waste is viewed not as a problem but as a resource. We envision communities achieving zero waste through innovative collection, recycling, and recovery programs that keep materials in productive use and out of landfills.</p>
+
+            <h3>Our Values</h3>
+            <ul>
+                <li><strong>Environmental Stewardship:</strong> We are committed to minimizing environmental impact in everything we do, from our green fleet vehicles to our advanced recycling facilities.</li>
+                <li><strong>Customer Excellence:</strong> We deliver reliable, responsive, and personalized service that exceeds expectations. Our 98% customer satisfaction rate speaks for itself.</li>
+                <li><strong>Innovation:</strong> We continuously invest in cutting-edge technology, including AI-powered sorting systems, GPS fleet tracking, and smart waste monitoring solutions.</li>
+                <li><strong>Community Engagement:</strong> We actively participate in local environmental initiatives, education programs, and community clean-up events throughout the year.</li>
+                <li><strong>Safety First:</strong> The safety of our team members, customers, and communities is our top priority. We maintain rigorous safety protocols and training programs.</li>
+                <li><strong>Integrity & Transparency:</strong> We conduct business with honesty, transparency, and ethical practices in all interactions with clients, partners, and regulators.</li>
+            </ul>
+
+            <h3>By the Numbers</h3>
+            <ul>
+                <li><strong>20+</strong> years of industry experience</li>
+                <li><strong>15,000+</strong> residential and commercial clients</li>
+                <li><strong>500+</strong> dedicated team members</li>
+                <li><strong>50+</strong> service areas across the region</li>
+                <li><strong>98%</strong> waste diversion rate from landfills</li>
+                <li><strong>150+</strong> green fleet vehicles</li>
+                <li><strong>ISO 14001</strong> Environmental Management Certification</li>
+            </ul>
+
+            <h3>Leadership Team</h3>
+            <p><strong>David Chen</strong> — Co-Founder & CEO. With over 25 years in environmental engineering, David leads the company's strategic vision and innovation initiatives.</p>
+            <p><strong>Maria Santos</strong> — Co-Founder & COO. Maria oversees daily operations and has been instrumental in building the company's award-winning customer service culture.</p>
+            <p><strong>Dr. James Wright</strong> — Chief Sustainability Officer. James leads our environmental programs and ensures compliance with all local, state, and federal regulations.</p>
+
+            <h3>Awards & Certifications</h3>
+            <ul>
+                <li>ISO 14001:2015 Environmental Management System Certification</li>
+                <li>National Waste & Recycling Association Excellence Award (2020, 2022, 2023)</li>
+                <li>California Green Business of the Year (2021)</li>
+                <li>Sacramento Chamber of Commerce Community Impact Award (2023)</li>
+                <li>OSHA Voluntary Protection Program (VPP) Star Site</li>
+            </ul>
+
+            <h3>Get In Touch</h3>
+            <p>We'd love to hear from you. Whether you're interested in our services or want to learn more about our sustainability initiatives, please don't hesitate to reach out.<br><br>
+            Email: siwtutech@gmail.com<br>
+            Phone: +2347030151024<br>
+            Address: 43 Palace Way Jalingo, Turaki A Jalingo</p>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== MOBILE NAVIGATION =====
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const menu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            menu.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        // ===== HEADER SCROLL EFFECT =====
+        const header = document.getElementById('header');
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // ===== BACK TO TOP =====
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function openModal(id) {
+            event.preventDefault();
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ===== FORM SUBMISSION =====
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+
+            // Simulate submission
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                btn.textContent = '✓ Message Sent!';
+                btn.style.background = '#4caf50';
+                btn.style.opacity = '1';
+                form.reset();
+
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animations to elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll(
+                '.service-card, .process-card, .pricing-card, .testimonial-card, .about-feature, .contact-item'
+            );
+
+            animatedElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(el);
+            });
+        });
+
+        // ===== COUNTER ANIMATION =====
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-item h3');
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                const numMatch = target.match(/[\d.]+/);
+                if (!numMatch) return;
+
+                const num = parseFloat(numMatch[0]);
+                const suffix = target.replace(numMatch[0], '');
+                let current = 0;
+                const increment = num / 60;
+                const isDecimal = target.includes('.');
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < num) {
+                        counter.textContent = (isDecimal ? current.toFixed(0) : Math.floor(current)) + suffix;
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // Trigger counter animation when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) {
+            heroObserver.observe(heroStats);
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            if (menu.classList.contains('active') && !menu.contains(e.target) && !hamburger.contains(e.target)) {
+                closeMenu();
+            }
+        });
+    </script>
+</body>
+</html>
